@@ -88,11 +88,12 @@ Use the pick up time for your calculations.
 
 
 ```sql
-SELECT SUM(trip_distance) as suma_distancia_por_dia, DATE(lpep_pickup_datetime) AS fecha 
+SELECT 
+  DATE(lpep_pickup_datetime) AS fecha,
+  trip_distance
 FROM green_taxi_trips
-WHERE trip_distance <100
-GROUP BY  DATE(lpep_pickup_datetime)
-ORDER BY suma_distancia_por_dia DESC
+WHERE trip_distance < 100
+ORDER BY trip_distance DESC
 LIMIT 1;
 ```  
 Answers:
